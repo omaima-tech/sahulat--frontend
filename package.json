@@ -3,18 +3,28 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
-    "dev": "vite --port 5173",
+    "dev": "node server.js",
+    "start": "NODE_ENV=production node server.js",
     "build": "vite build",
-    "preview": "vite preview --port 4173",
-    "lint": "node --input-type=module -e \"import fs from 'fs'; import path from 'path'; import { transform } from 'esbuild'; const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.name === 'node_modules' || e.name === 'dist' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.js') || e.name.endsWith('.jsx') ? [path.join(d, e.name)] : []); for (const f of walk('src')) await transform(fs.readFileSync(f, 'utf8'), { loader: f.endsWith('.jsx') ? 'jsx' : 'js', sourcefile: f });\"",
-    "clean": "rm -rf dist"
+    "vercel-build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist",
+    "lint": "node scripts/check-js.js"
   },
   "dependencies": {
+    "@google/genai": "^3.8.0",
     "@tailwindcss/vite": "^4.3.3",
+    "@vis.gl/react-google-maps": "^1.10.2",
     "@vitejs/plugin-react": "^6.1.1",
-    "dotenv": "^18.0.10",
+    "canvas-confetti": "^1.9.4",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
     "lucide-react": "^0.546.0",
+    "mongoose": "^9.13.2",
     "motion": "^12.23.24",
     "qrcode": "^1.5.4",
     "react": "^19.0.1",

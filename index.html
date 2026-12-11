@@ -3,26 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sahulat Services — Home &amp; Health Marketplace</title>
-    <meta
-      name="description"
-      content="Book verified home maintenance and clinical health services with real-time provider dispatch and end-to-end encrypted coordination."
-    />
-    <meta property="og:title" content="Sahulat Services — Home & Health Marketplace" />
-    <meta
-      property="og:description"
-      content="Book verified home maintenance and clinical health services with real-time provider dispatch and end-to-end encrypted coordination."
-    />
+    <title>Sahulat — Precision Home & Facility Engineering</title>
+    <meta name="description" content="Precision home engineering, interactive 3D system inspection, project showcase, and AI facility advisory." />
+    <meta property="og:title" content="Sahulat — Precision Home & Facility Engineering" />
+    <meta property="og:description" content="Precision home engineering, interactive 3D system inspection, project showcase, and AI facility advisory." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('sahulat-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var savedPalette = localStorage.getItem('sahulat-color-theme');
+          if (savedPalette === 'cobalt' || savedPalette === 'terracotta' || savedPalette === 'graphite' || savedPalette === 'emerald') {
+            document.documentElement.setAttribute('data-color-theme', savedPalette);
+          } else {
+            document.documentElement.setAttribute('data-color-theme', 'emerald');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-teal-900 selection:text-white">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

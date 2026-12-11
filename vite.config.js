@@ -2,21 +2,21 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
 
-const FRONTEND_DIR = import.meta.dirname;
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export default defineConfig(() => {
-  const proxyTarget = process.env.VITE_PROXY_TARGET || 'http://localhost:3000';
-
   return {
-    root: FRONTEND_DIR,
+    root: path.resolve(__dirname),
+    envDir: path.resolve(__dirname),
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies frontend/src/assets into dist/src/assets so root-relative URLs like
+      // "/src/assets/images/..." still resolve in production & Vercel builds.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -24,8 +24,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(FRONTEND_DIR, 'dist');
-          const srcAssets = path.resolve(FRONTEND_DIR, 'src/assets');
+          const distDir = path.resolve(__dirname, 'dist');
+          const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
@@ -33,31 +33,18 @@ export default defineConfig(() => {
         },
       },
     ],
-    resolve: {
-      alias: {
-        '@': path.resolve(FRONTEND_DIR, '.'),
-      },
-    },
     build: {
-      outDir: path.resolve(FRONTEND_DIR, 'dist'),
+      outDir: path.resolve(__dirname, 'dist'),
       emptyOutDir: true,
     },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-      proxy: {
-        '/api': {
-          target: proxyTarget,
-          changeOrigin: true,
-        },
-        '/ws': {
-          target: proxyTarget.replace(/^http/, 'ws'),
-          ws: true,
-        },
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname),
       },
+    },
+    server: {
+      hmr: process.env.DISABLE_HMR !== 'true',
+      watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
 });
